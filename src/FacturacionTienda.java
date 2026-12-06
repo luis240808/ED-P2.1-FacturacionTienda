@@ -16,6 +16,9 @@ public class FacturacionTienda {
     /** Codigo del cliente de familia numerosa. */
     public static final int CLIENTE_FAMILIA_NUMEROSA = 3;
 
+    /** Codigo del cliente VIP. */
+    public static final int CLIENTE_VIP = 4;
+
     /** Descuento del estudiante (10%). */
     public static final double DESCUENTO_ESTUDIANTE = 0.10;
 
@@ -24,6 +27,9 @@ public class FacturacionTienda {
 
     /** Descuento de familia numerosa (12%). */
     public static final double DESCUENTO_FAMILIA_NUMEROSA = 0.12;
+
+    /** Descuento del cliente VIP (20%). */
+    public static final double DESCUENTO_VIP = 0.20;
 
     /** Recargo en euros por el envio urgente a domicilio. */
     public static final double GASTOS_ENVIO_URGENTE = 4.95;
@@ -48,7 +54,7 @@ public class FacturacionTienda {
      *
      * @param precioBase precio de una unidad del producto
      * @param unidades numero de unidades que se compran
-     * @param tipoCliente tipo de cliente (1 estudiante, 2 jubilado, 3 familia numerosa, otro valor sin descuento)
+     * @param tipoCliente tipo de cliente (1 estudiante, 2 jubilado, 3 familia numerosa, 4 VIP, otro sin descuento)
      * @param conEnvio true si el cliente quiere envio urgente a domicilio
      * @return el importe final con el IVA incluido
      */
@@ -74,6 +80,8 @@ public class FacturacionTienda {
             subtotal = subtotal - (subtotal * DESCUENTO_JUBILADO);
         } else if (tipoCliente == CLIENTE_FAMILIA_NUMEROSA) {
             subtotal = subtotal - (subtotal * DESCUENTO_FAMILIA_NUMEROSA);
+        } else if (tipoCliente == CLIENTE_VIP) {
+            subtotal = subtotal - (subtotal * DESCUENTO_VIP);
         }
         return subtotal;
     }
